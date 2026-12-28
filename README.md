@@ -28,6 +28,7 @@ It builds on my earlier labs:
 | Group B member's dashboard | No tile |
 | Group B member types the IdP-initiated SSO URL directly | **Permission denied** at Authentik |
 | Employee HR moved from Avengers to X-Men in Lab 1 | No tile, and **Permission denied** at the direct URL. Nobody touched the binding; the HR move removed the access |
+| Built-in admin account (not in Group A), after cleanup | **Permission denied** at the direct URL |
 
 I tested the moved employee and the Group B member with Authentik's Impersonate feature. Each impersonation records a reason in the audit log.
 
@@ -54,9 +55,12 @@ Usernames are blurred.
 ![Moved user no tile](screenshots/06-moved-user-no-tile.png)
 ![Moved user denied](screenshots/07-moved-user-direct-url-denied.png)
 
-## Open item
+**Even the admin is refused once the last per-person binding is gone**
+![Admin denied](screenshots/08-admin-direct-url-denied.png)
 
-The bindings list still has a per-person binding for the built-in admin account, from earlier SSO testing. It's the same kind of one-off exception this lab replaces: in ANY mode, it lets the admin in no matter what group they're in. It's the next thing to remove.
+## Cleanup: no exceptions left
+
+After testing, one per-person binding was left over from earlier SSO work: one for the built-in admin account. In ANY mode, a single user binding lets that person in whatever HR says, which is exactly the exception this lab replaces. I deleted it. The WordPress app now has **one binding, `dept-avengers`**, and the admin account is refused at the direct SSO URL like any other non-member. Admin work in WordPress uses its separate local login (`/wp-login.php`), not SSO.
 
 ## How this maps to other platforms (concepts, not hands-on claims)
 
